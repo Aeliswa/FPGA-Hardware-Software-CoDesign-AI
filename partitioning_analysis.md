@@ -65,3 +65,9 @@ Power and energy measurement| Not yet performed
 5. Future Work
 
 Future development will investigate alternative MAC architectures, hardware/software communication interfaces, FPGA-specific resource utilization, and performance evaluation under reproducible experimental conditions.
+## 8. Workload Partitioning Graph
+
+The graph below illustrates how estimated execution time changes
+as the workload distribution between hardware and software varies.
+
+![FPGA Hardware/Software Workload Partitioning](partitioning_analysis.png)
