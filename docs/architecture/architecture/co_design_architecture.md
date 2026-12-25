@@ -1,24 +1,26 @@
-Hardware/Software Co-Design Architecture
+# Hardware/Software Co-Design Architecture
 
+```mermaid
 flowchart TD
-    A["Application / Workload"] --> B["ARM Processor - Software Layer"]
-    B --> C["Input Preparation and Task Scheduling"]
-    C --> D["Processor-FPGA Interface (Proposed AXI)"]
+    A["Application / Workload"] --> B["ARM Processor"]
+    B --> C["Input Preparation and Scheduling"]
+    C --> D["Proposed AXI Interface"]
     D --> E["FPGA Hardware Layer"]
-    E --> F["MAC Accelerator (RTL)"]
+    E --> F["MAC Accelerator"]
     F --> G["Registered / Combinational MAC"]
     G --> H["Result Collection"]
     H --> I["Python Reference Verification"]
-    I --> J["Performance and Synthesis Analysis"]
+    I --> J["Performance Analysis"]
+```
 
-Architecture Description
+## Architecture Description
 
-The software layer manages input preparation and task scheduling.
+The software layer manages input preparation and scheduling.
 
-The proposed processor-FPGA interface transfers operands to the hardware accelerator.
+The proposed AXI interface connects the processor and FPGA.
 
-The FPGA layer contains the RTL-based MAC unit, which performs multiply-accumulate operations.
+The FPGA contains the RTL-based MAC accelerator.
 
-The computation results are collected and compared against the Python reference model.
+Results are collected and compared against the Python reference model.
 
-Implementation note: The processor-FPGA interface and complete system integration are proposed extensions. They have not yet been physically implemented.
+**Note:** Processor-FPGA integration is proposed future work and has not yet been physically implemented.
