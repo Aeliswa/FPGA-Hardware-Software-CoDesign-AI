@@ -7,6 +7,9 @@ module mac_unit_tb;
     reg  [15:0] C;
     wire [16:0] Y;
 
+    integer passed;
+    integer failed;
+
     mac_unit uut (
         .A(A),
         .B(B),
@@ -16,47 +19,52 @@ module mac_unit_tb;
 
     initial begin
 
-        $display("Starting MAC Unit Verification");
+        passed = 0;
+        failed = 0;
 
-        // Test 1
-        A = 8'd4;
-        B = 8'd5;
-        C = 16'd3;
+        $display("Starting Automated MAC Verification");
+
+        A = 8'd4; B = 8'd5; C = 16'd3;
         #10;
-        $display("Test 1: Y = %d", Y);
+        check_result(17'd23);
 
-        if (Y !== 17'd23)
-            $display("TEST 1 FAILED");
-        else
-            $display("TEST 1 PASSED");
-
-        // Test 2
-        A = 8'd10;
-        B = 8'd6;
-        C = 16'd4;
+        A = 8'd10; B = 8'd6; C = 16'd4;
         #10;
-        $display("Test 2: Y = %d", Y);
+        check_result(17'd64);
 
-        if (Y !== 17'd64)
-            $display("TEST 2 FAILED");
-        else
-            $display("TEST 2 PASSED");
-
-        // Test 3
-        A = 8'd15;
-        B = 8'd8;
-        C = 16'd10;
+        A = 8'd15; B = 8'd8; C = 16'd10;
         #10;
-        $display("Test 3: Y = %d", Y);
+        check_result(17'd130);
 
-        if (Y !== 17'd130)
-            $display("TEST 3 FAILED");
+        $display("--------------------------------");
+        $display("TOTAL PASSED: %0d", passed);
+        $display("TOTAL FAILED: %0d", failed);
+        $display("--------------------------------");
+
+        if (failed == 0)
+            $display("FINAL RESULT: ALL TESTS PASSED");
         else
-            $display("TEST 3 PASSED");
-
-        $display("MAC UNIT VERIFICATION COMPLETED");
+            $display("FINAL RESULT: VERIFICATION FAILED");
 
         $finish;
+
     end
+
+    task check_result;
+        input [16:0] expected;
+
+        begin
+            if (Y === expected) begin
+                passed = passed + 1;
+                $display("PASS: Expected=%0d, Actual=%0d",
+                         expected, Y);
+            end
+            else begin
+                failed = failed + 1;
+                $display("FAIL: Expected=%0d, Actual=%0d",
+                         expected, Y);
+            end
+        end
+    endtask
 
 endmodule
