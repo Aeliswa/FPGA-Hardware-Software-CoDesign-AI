@@ -1,0 +1,44 @@
+MAC Unit – Hardware Synthesis Report
+
+1. Overview
+
+The MAC unit was synthesized using Yosys 0.33.
+
+The RTL implements the combinational operation:
+
+Y = (A × B) + C
+
+2. Synthesis Environment
+
+- Tool: Yosys 0.33
+- HDL: Verilog
+- Top module: mac_unit
+- Synthesis flow: proc, opt, techmap, opt, stat
+- Execution environment: Google Colab
+
+3. Generic Logic Statistics
+
+Resource| Count
+AND gates| 237
+OR gates| 78
+XOR gates| 142
+Total generic cells| 457
+Wire bits| 844
+Memories| 0
+Processes| 0
+
+4. Analysis
+
+The synthesis flow converted the MAC RTL into generic Boolean logic cells.
+
+The resulting design contains combinational logic implementing multiplication and addition. No memory elements or sequential processes were reported.
+
+5. Limitations
+
+These results represent generic logic statistics after technology mapping and optimization.
+
+They are not FPGA-specific LUT, DSP, flip-flop, timing, or power measurements. Target-specific FPGA synthesis and hardware implementation are required for those results.
+
+6. Conclusion
+
+The MAC unit was successfully synthesized using Yosys, producing 457 generic logic cells. This provides an initial structural estimate of the hardware implementation.
